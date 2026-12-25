@@ -1,0 +1,99 @@
+{
+  "notice": "以下情景参数均为确定性演示配置，仅用于阶段 IV-A / IV-A+ 应急疏散与火灾预案对比功能验证，不代表杭州东站真实火灾扩散、真实运营数据或真实疏散时间。",
+  "scenarios": [
+    {
+      "id": "E1_WAIT_B_SURGE",
+      "displayName": "E1：候车厅 B 区突发大客流",
+      "eventType": "Surge",
+      "compareGroup": "",
+      "planLabel": "E1 大客流",
+      "eventZoneId": "Z_WAIT_B",
+      "initialPeople": 1200,
+      "exitZoneIds": [
+        "Z_CHECK",
+        "Z_ARRIVE"
+      ],
+      "restrictedZoneId": "",
+      "restrictedChannelNote": "无",
+      "blockedZoneIds": [],
+      "assemblyZoneIds": [],
+      "channelCapacityPerMin": 260.0,
+      "effectiveQueueCapacity": 1560.0,
+      "congestionThreshold": 0.80,
+      "description": "演示情景：Z_WAIT_B 初始 1200 人，经 Z_CHECK、Z_ARRIVE 通道疏散，无受限区域，主通道容量 260 人/模拟分钟（演示参数，非真实运营预报）。"
+    },
+    {
+      "id": "E2_WAIT_A_RESTRICTED",
+      "displayName": "E2：候车厅 A 区出口受限",
+      "eventType": "Surge",
+      "compareGroup": "",
+      "planLabel": "E2 出口受限",
+      "eventZoneId": "Z_WAIT_A",
+      "initialPeople": 1000,
+      "exitZoneIds": [
+        "Z_CHECK",
+        "Z_ARRIVE"
+      ],
+      "restrictedZoneId": "Z_CHECK",
+      "restrictedChannelNote": "Z_CHECK 进站安检通道受限",
+      "blockedZoneIds": [],
+      "assemblyZoneIds": [],
+      "channelCapacityPerMin": 120.0,
+      "effectiveQueueCapacity": 720.0,
+      "congestionThreshold": 0.65,
+      "description": "演示情景：Z_WAIT_A 初始 1000 人，Z_CHECK 出口受限，主通道容量 120 人/模拟分钟，拥堵阈值 0.65（演示参数，非真实运营预报）。"
+    },
+    {
+      "id": "E3_FIRE_CONCOURSE_BASE",
+      "displayName": "E3：高架层火灾·基准预案",
+      "eventType": "Fire",
+      "compareGroup": "FIRE_CONCOURSE",
+      "planLabel": "基准预案·常规通道",
+      "eventZoneId": "Z_WAIT_B",
+      "initialPeople": 1500,
+      "exitZoneIds": [
+        "Z_ARRIVE",
+        "Z_SQUARE_E"
+      ],
+      "restrictedZoneId": "Z_CHECK",
+      "restrictedChannelNote": "Z_CHECK 烟雾封控禁行",
+      "blockedZoneIds": [
+        "Z_CHECK"
+      ],
+      "assemblyZoneIds": [
+        "Z_SQUARE_E"
+      ],
+      "channelCapacityPerMin": 150.0,
+      "effectiveQueueCapacity": 900.0,
+      "congestionThreshold": 0.60,
+      "description": "确定性演示参数（非真实火灾扩散与真实运营预报）：高架候车厅 B 区火情，初始 1500 人，Z_CHECK 烟雾封控禁行，常规通道容量 150 人/模拟分钟，集结点 Z_SQUARE_E。"
+    },
+    {
+      "id": "E4_FIRE_CONCOURSE_OPT",
+      "displayName": "E4：高架层火灾·增援预案",
+      "eventType": "Fire",
+      "compareGroup": "FIRE_CONCOURSE",
+      "planLabel": "增援预案·多口联动分流",
+      "eventZoneId": "Z_WAIT_B",
+      "initialPeople": 1500,
+      "exitZoneIds": [
+        "Z_ARRIVE",
+        "Z_SQUARE_E",
+        "Z_SQUARE_W"
+      ],
+      "restrictedZoneId": "Z_CHECK",
+      "restrictedChannelNote": "Z_CHECK 烟雾封控禁行（东西双广场联动分流）",
+      "blockedZoneIds": [
+        "Z_CHECK"
+      ],
+      "assemblyZoneIds": [
+        "Z_SQUARE_E",
+        "Z_SQUARE_W"
+      ],
+      "channelCapacityPerMin": 320.0,
+      "effectiveQueueCapacity": 1920.0,
+      "congestionThreshold": 0.60,
+      "description": "确定性演示参数（非真实火灾扩散与真实运营预报）：同事件同人数同封控（Z_WAIT_B 1500 人，封控 Z_CHECK），开启多向应急分流至东/西广场安全集结点，通道容量 320 人/模拟分钟。"
+    }
+  ]
+}

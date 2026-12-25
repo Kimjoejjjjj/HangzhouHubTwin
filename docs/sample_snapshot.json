@@ -1,0 +1,134 @@
+{
+  "kpi": {
+    "simTime": "07:35:12",
+    "inStationPassengers": 18432,
+    "todayArrivals": 21,
+    "todayDepartures": 19,
+    "todayPassengersIn": 15230,
+    "todayPassengersOut": 14880,
+    "punctuality": 0.93,
+    "trafficIndex": 6.4,
+    "deviceOnlineRate": 0.96,
+    "activeAlarms": 2
+  },
+  "trains": [
+    {
+      "trainNo": "G7521",
+      "trainType": "G",
+      "origin": "上海虹桥",
+      "destination": "宁波",
+      "platform": 6,
+      "track": 11,
+      "direction": 1,
+      "arriveTime": "07:34",
+      "departTime": "07:37",
+      "delayMinutes": 0,
+      "status": 1,
+      "progress": 0.5,
+      "passengerCount": 640,
+      "boardingCount": 720
+    },
+    {
+      "trainNo": "D3102",
+      "trainType": "D",
+      "origin": "福州",
+      "destination": "南京南",
+      "platform": 9,
+      "track": 18,
+      "direction": -1,
+      "arriveTime": "07:36",
+      "departTime": "07:40",
+      "delayMinutes": 12,
+      "status": 0,
+      "progress": 0.25,
+      "passengerCount": 410,
+      "boardingCount": 380
+    }
+  ],
+  "zones": [
+    {
+      "zoneId": "Z_WAIT_A",
+      "name": "候车厅A区",
+      "level": 1,
+      "currentCount": 3200,
+      "capacity": 6000,
+      "inflowPerMin": 120.0,
+      "outflowPerMin": 95.0,
+      "density": 0.533
+    },
+    {
+      "zoneId": "Z_WAIT_B",
+      "name": "候车厅B区",
+      "level": 1,
+      "currentCount": 5450,
+      "capacity": 6000,
+      "inflowPerMin": 210.0,
+      "outflowPerMin": 80.0,
+      "density": 0.908
+    },
+    {
+      "zoneId": "Z_METRO",
+      "name": "地铁换乘站厅",
+      "level": 3,
+      "currentCount": 1600,
+      "capacity": 5000,
+      "inflowPerMin": 140.0,
+      "outflowPerMin": 130.0,
+      "density": 0.32
+    }
+  ],
+  "roads": [
+    {
+      "roadId": "R_TIANCHENG",
+      "name": "天城路",
+      "speedKmh": 28.5,
+      "flowPerHour": 1180.0,
+      "congestion": 0.62
+    },
+    {
+      "roadId": "R_DESHENG",
+      "name": "德胜快速路",
+      "speedKmh": 62.0,
+      "flowPerHour": 1560.0,
+      "congestion": 0.31
+    }
+  ],
+  "devices": [
+    {
+      "deviceId": "GATE_IN_01",
+      "name": "进站闸机01",
+      "kind": "Gate",
+      "zoneId": "Z_CHECK",
+      "status": 1,
+      "health": 0.32
+    },
+    {
+      "deviceId": "ESC_P06",
+      "name": "6站台扶梯",
+      "kind": "Escalator",
+      "zoneId": "Z_PLAT_W",
+      "status": 0,
+      "health": 0.95
+    }
+  ],
+  "alarms": [
+    {
+      "alarmId": "A0002",
+      "time": "07:35:10",
+      "level": 2,
+      "title": "设备故障",
+      "detail": "进站闸机01（GATE_IN_01）报故障，健康度 32%",
+      "deviceId": "GATE_IN_01",
+      "zoneId": "Z_CHECK"
+    },
+    {
+      "alarmId": "A0001",
+      "time": "07:35:02",
+      "level": 2,
+      "title": "区域客流密度过高",
+      "detail": "候车厅B区 当前 5450 人，饱和度 91%，建议启动限流与引导",
+      "deviceId": "",
+      "zoneId": "Z_WAIT_B"
+    }
+  ]
+}

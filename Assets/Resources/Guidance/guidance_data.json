@@ -1,0 +1,253 @@
+{
+  "version": "2026.1",
+  "dataSourceNote": "仿真演示数据 · 公开资料近似建模（适用期：2026）",
+  "nodes": [
+    { "id": "Z_SQUARE_E", "name": "东广场", "level": 0, "x": 0.0, "y": 0.0, "z": 300.0, "isAccessible": true, "zoneId": "Z_SQUARE_E" },
+    { "id": "Z_SQUARE_W", "name": "西广场", "level": 0, "x": 0.0, "y": 0.0, "z": -300.0, "isAccessible": true, "zoneId": "Z_SQUARE_W" },
+    { "id": "Z_CHECK", "name": "进站安检区", "level": 1, "x": 0.0, "y": 18.3, "z": -137.0, "isAccessible": true, "zoneId": "Z_CHECK" },
+    { "id": "Z_WAIT_A", "name": "候车厅A区", "level": 1, "x": 0.0, "y": 18.3, "z": 65.0, "isAccessible": true, "zoneId": "Z_WAIT_A" },
+    { "id": "Z_WAIT_B", "name": "候车厅B区", "level": 1, "x": 0.0, "y": 18.3, "z": -65.0, "isAccessible": true, "zoneId": "Z_WAIT_B" },
+    { "id": "Z_PLAT_W", "name": "站台西段", "level": 0, "x": -130.0, "y": 1.25, "z": 0.0, "isAccessible": true, "zoneId": "Z_PLAT_W" },
+    { "id": "Z_PLAT_E", "name": "站台东段", "level": 0, "x": 130.0, "y": 1.25, "z": 0.0, "isAccessible": true, "zoneId": "Z_PLAT_E" },
+    { "id": "Z_ARRIVE", "name": "出站到达大厅", "level": 2, "x": 0.0, "y": -11.2, "z": 170.0, "isAccessible": true, "zoneId": "Z_ARRIVE" },
+    { "id": "Z_METRO", "name": "地铁1/4号线换乘站厅", "level": 3, "x": 0.0, "y": -14.8, "z": 60.0, "isAccessible": true, "zoneId": "Z_METRO" },
+    { "id": "Z_METRO_6_19", "name": "地铁6/19号线东广场站厅", "level": 3, "x": 0.0, "y": -14.8, "z": 365.0, "isAccessible": true, "zoneId": "Z_METRO" },
+    { "id": "Z_BUS", "name": "公交枢纽", "level": 2, "x": -160.0, "y": -11.2, "z": 170.0, "isAccessible": true, "zoneId": "Z_BUS" },
+    { "id": "Z_TAXI", "name": "出租车上客区", "level": 2, "x": 150.0, "y": -11.2, "z": 170.0, "isAccessible": true, "zoneId": "Z_TAXI" },
+    { "id": "Z_PARK", "name": "社会停车场P1", "level": 2, "x": 0.0, "y": -11.2, "z": -170.0, "isAccessible": true, "zoneId": "Z_PARK" },
+    { "id": "Z_COACH", "name": "东广场长途大巴站", "level": 0, "x": 95.0, "y": 0.0, "z": 295.0, "isAccessible": true, "zoneId": "Z_COACH" },
+    { "id": "Z_PARK_P2", "name": "地下网约车区P2", "level": 2, "x": 95.0, "y": -11.2, "z": -170.0, "isAccessible": true, "zoneId": "Z_PARK_P2" },
+
+    { "id": "N_ESC_CONCOURSE", "name": "候车层西侧扶梯口", "level": 1, "x": -100.0, "y": 18.3, "z": 65.0, "isAccessible": false, "zoneId": "Z_WAIT_A" },
+    { "id": "N_ESC_PLAT", "name": "站台西侧扶梯口", "level": 0, "x": -100.0, "y": 1.25, "z": 0.0, "isAccessible": false, "zoneId": "Z_PLAT_W" },
+    { "id": "N_ESC_ARRIVE", "name": "到达层西侧扶梯口", "level": 2, "x": -100.0, "y": -11.2, "z": 170.0, "isAccessible": false, "zoneId": "Z_ARRIVE" },
+    { "id": "N_ESC_METRO", "name": "地铁厅西侧扶梯口", "level": 3, "x": -100.0, "y": -14.8, "z": 100.0, "isAccessible": false, "zoneId": "Z_METRO" },
+
+    { "id": "N_ELE_CONCOURSE", "name": "候车层东侧垂梯(ELE_P05)", "level": 1, "x": 100.0, "y": 18.3, "z": 30.0, "isAccessible": true, "zoneId": "Z_WAIT_A" },
+    { "id": "N_ELE_PLAT", "name": "站台东侧垂梯(ELE_P05)", "level": 0, "x": 100.0, "y": 1.25, "z": 0.0, "isAccessible": true, "zoneId": "Z_PLAT_E" },
+    { "id": "N_ELE_ARRIVE", "name": "到达层东侧垂梯(ELE_P05)", "level": 2, "x": 100.0, "y": -11.2, "z": 100.0, "isAccessible": true, "zoneId": "Z_ARRIVE" },
+    { "id": "N_ELE_METRO", "name": "地铁厅东侧垂梯(ELE_P05)", "level": 3, "x": 100.0, "y": -14.8, "z": 60.0, "isAccessible": true, "zoneId": "Z_METRO" }
+  ],
+  "edges": [
+    { "from": "Z_SQUARE_W", "to": "Z_CHECK", "isAccessible": true, "channelNote": "西广场无障碍坡道与垂梯进站" },
+    { "from": "Z_SQUARE_E", "to": "Z_WAIT_A", "isAccessible": true, "channelNote": "东广场无障碍进站连廊" },
+    { "from": "Z_CHECK", "to": "Z_WAIT_B", "isAccessible": true, "channelNote": "安检后平层进入候车厅B区" },
+    { "from": "Z_WAIT_B", "to": "Z_WAIT_A", "isAccessible": true, "channelNote": "高架候车厅中央无障碍通道" },
+    { "from": "Z_WAIT_A", "to": "Z_SQUARE_E", "isAccessible": true, "channelNote": "东向进出站平层通道" },
+
+    { "from": "Z_WAIT_A", "to": "N_ESC_CONCOURSE", "isAccessible": true, "channelNote": "候车厅A区步行通道" },
+    { "from": "Z_WAIT_B", "to": "N_ESC_CONCOURSE", "isAccessible": true, "channelNote": "候车厅B区步行通道" },
+    { "from": "N_ESC_CONCOURSE", "to": "N_ESC_PLAT", "isAccessible": false, "channelNote": "自动扶梯下行至站台层（仅扶梯）" },
+    { "from": "N_ESC_PLAT", "to": "Z_PLAT_W", "isAccessible": true, "channelNote": "站台西段平层通道" },
+    { "from": "N_ESC_PLAT", "to": "Z_PLAT_E", "isAccessible": true, "channelNote": "站台横向通道" },
+    { "from": "N_ESC_PLAT", "to": "N_ESC_ARRIVE", "isAccessible": false, "channelNote": "站台至到达层自动扶梯（仅扶梯）" },
+    { "from": "N_ESC_ARRIVE", "to": "Z_ARRIVE", "isAccessible": true, "channelNote": "出站到达大厅平层通道" },
+    { "from": "N_ESC_CONCOURSE", "to": "N_ESC_METRO", "isAccessible": false, "channelNote": "候车层至地铁站厅直达扶梯（仅扶梯）" },
+    { "from": "N_ESC_ARRIVE", "to": "N_ESC_METRO", "isAccessible": false, "channelNote": "到达层至地铁1/4号线扶梯（仅扶梯）" },
+    { "from": "N_ESC_METRO", "to": "Z_METRO", "isAccessible": true, "channelNote": "地铁1/4号线换乘厅平层通道" },
+    { "from": "Z_ARRIVE", "to": "Z_METRO", "isAccessible": false, "channelNote": "到达大厅中央扶梯直下地铁1/4号线" },
+
+    { "from": "Z_WAIT_A", "to": "N_ELE_CONCOURSE", "isAccessible": true, "channelNote": "候车厅A区无障碍导向通道" },
+    { "from": "Z_WAIT_B", "to": "N_ELE_CONCOURSE", "isAccessible": true, "channelNote": "候车厅B区无障碍导向通道" },
+    { "from": "N_ELE_CONCOURSE", "to": "N_ELE_PLAT", "isAccessible": true, "channelNote": "垂直无障碍电梯（候车层↔站台层）" },
+    { "from": "N_ELE_PLAT", "to": "Z_PLAT_E", "isAccessible": true, "channelNote": "站台东段无障碍平层" },
+    { "from": "Z_PLAT_W", "to": "Z_PLAT_E", "isAccessible": true, "channelNote": "站台全长无障碍平层" },
+    { "from": "N_ELE_PLAT", "to": "N_ELE_ARRIVE", "isAccessible": true, "channelNote": "垂直无障碍电梯（站台层↔到达层）" },
+    { "from": "N_ELE_ARRIVE", "to": "Z_ARRIVE", "isAccessible": true, "channelNote": "出站到达大厅无障碍平层" },
+    { "from": "N_ELE_ARRIVE", "to": "N_ELE_METRO", "isAccessible": true, "channelNote": "垂直无障碍电梯（到达层↔地铁站厅）" },
+    { "from": "N_ELE_METRO", "to": "Z_METRO", "isAccessible": true, "channelNote": "地铁1/4号线无障碍平层" },
+
+    { "from": "Z_ARRIVE", "to": "Z_METRO_6_19", "isAccessible": true, "channelNote": "东广场地下无障碍换乘通道（含垂梯）" },
+    { "from": "Z_SQUARE_E", "to": "Z_METRO_6_19", "isAccessible": true, "channelNote": "东广场地面至6/19号线垂梯通道" },
+    { "from": "Z_ARRIVE", "to": "Z_BUS", "isAccessible": true, "channelNote": "到达层西侧无障碍平层通往公交枢纽" },
+    { "from": "Z_ARRIVE", "to": "Z_TAXI", "isAccessible": true, "channelNote": "到达层东侧无障碍平层通往出租车上客区" },
+    { "from": "Z_ARRIVE", "to": "Z_PARK", "isAccessible": true, "channelNote": "到达层北向无障碍连廊通往P1停车场" },
+    { "from": "Z_METRO", "to": "Z_PARK", "isAccessible": true, "channelNote": "地铁站厅北侧无障碍垂梯通往P1" },
+    { "from": "Z_SQUARE_E", "to": "Z_COACH", "isAccessible": true, "channelNote": "东广场无障碍步行通道直达长途大巴站" },
+    { "from": "Z_SQUARE_W", "to": "Z_PLAT_W", "isAccessible": false, "channelNote": "西广场经站台西侧扶梯快速穿行" },
+    { "from": "Z_SQUARE_W", "to": "Z_COACH", "isAccessible": false, "channelNote": "西广场经中央扶梯捷径直达东广场大巴站" },
+    { "from": "Z_SQUARE_W", "to": "N_ESC_CONCOURSE", "isAccessible": false, "channelNote": "西广场扶梯直达候车层西侧" },
+    { "from": "N_ESC_CONCOURSE", "to": "Z_SQUARE_E", "isAccessible": false, "channelNote": "候车层扶梯快捷通道直达东广场" },
+    { "from": "Z_SQUARE_W", "to": "Z_PARK", "isAccessible": true, "channelNote": "西广场外环无障碍通道经P1连廊" },
+    { "from": "Z_PARK", "to": "Z_TAXI", "isAccessible": true, "channelNote": "地下到达层低密度外环通道" },
+    { "from": "Z_TAXI", "to": "Z_COACH", "isAccessible": true, "channelNote": "东侧接驳区垂梯直达东广场大巴站" },
+    { "from": "Z_PARK", "to": "Z_PARK_P2", "isAccessible": true, "channelNote": "地下车库P1至P2网约车专属上客区" },
+    { "from": "Z_TAXI", "to": "Z_PARK_P2", "isAccessible": true, "channelNote": "到达层东侧通道通往P2网约车区" }
+  ],
+  "transferGuides": [
+    {
+      "id": "T_RAIL_METRO_1_4",
+      "title": "铁路到达 → 地铁1/4号线",
+      "summary": "经地下到达大厅免安检直达地铁1/4号线换乘站厅",
+      "startNodeId": "Z_ARRIVE",
+      "endNodeId": "Z_METRO",
+      "focusZoneId": "Z_METRO",
+      "steps": [
+        "1. 列车停靠后经站台扶梯或东侧垂梯下行至 L2 出站到达大厅。",
+        "2. 过出站闸机后沿中央换乘通道步行约 110 m。",
+        "3. 乘扶梯或无障碍垂梯下行至 L3 地铁1/4号线换乘站厅（铁路换地铁免安检）。",
+        "4. 根据站台导向牌选择 1 号线或 4 号线候车方向。"
+      ]
+    },
+    {
+      "id": "T_RAIL_METRO_6_19",
+      "title": "铁路到达 → 地铁6/19号线(东广场)",
+      "summary": "出站后向东步行约 195 m 至东广场地下换乘站厅",
+      "startNodeId": "Z_ARRIVE",
+      "endNodeId": "Z_METRO_6_19",
+      "focusZoneId": "Z_METRO_6_19",
+      "steps": [
+        "1. 从 L2 出站到达大厅东出口出闸。",
+        "2. 沿东广场地下换乘通道向东步行约 195 m（全程无障碍平坡+垂梯）。",
+        "3. 进入 L3 地铁 6/19 号线东广场站厅，通过安检进站乘车。"
+      ]
+    },
+    {
+      "id": "T_METRO_RAIL",
+      "title": "地铁 → 铁路进站出发",
+      "summary": "地铁站厅上行至高架候车层，经进站安检进入候车区",
+      "startNodeId": "Z_METRO_6_19",
+      "endNodeId": "Z_CHECK",
+      "focusZoneId": "Z_CHECK",
+      "steps": [
+        "1. 地铁下车后上行至 L3 地铁站厅，按“铁路出发”标识上行至 L2 到达层。",
+        "2. 经自动扶梯或东侧无障碍垂梯上行至 L1 高架候车层（须重新安检）。",
+        "3. 通过 Z_CHECK 进站安检与实名制核验后进入候车厅 A/B 区。",
+        "4. 根据车次检票口提示前往对应站台乘车。"
+      ]
+    },
+    {
+      "id": "T_RAIL_ROAD",
+      "title": "高铁到达 → 公交 / 出租 / P1接驳",
+      "summary": "出站到达大厅同层分流前往地面公交、出租车及社会停车场",
+      "startNodeId": "Z_ARRIVE",
+      "endNodeId": "Z_TAXI",
+      "focusZoneId": "Z_ARRIVE",
+      "steps": [
+        "1. 到达旅客在 L2 出站到达大厅完成出站检票。",
+        "2. 乘坐公交：向西侧通道步行约 160 m 至 Z_BUS 公交枢纽。",
+        "3. 乘坐出租车：向东侧通道步行约 150 m 至 Z_TAXI 出租车上客区。",
+        "4. 网约车/私家车接站：向北侧连廊步行约 340 m 至 Z_PARK 社会停车场 P1。"
+      ]
+    }
+  ],
+  "facilities": [
+    {
+      "id": "FAC_CHECK",
+      "name": "进站安检与实名核验区",
+      "category": "安检/进站",
+      "level": 1,
+      "zoneId": "Z_CHECK",
+      "locationDesc": "高架候车层南侧（Z=-137 m）",
+      "serviceDesc": "16 通道进站闸机与安全检查，支持身份证及电子客票快速核验",
+      "openHours": "05:00 - 23:30（演示开放时段）",
+      "x": 0.0, "y": 18.3, "z": -137.0
+    },
+    {
+      "id": "FAC_SERVICE_DESK",
+      "name": "综合服务台 / 人工售票处",
+      "category": "票务/咨询",
+      "level": 1,
+      "zoneId": "Z_WAIT_A",
+      "locationDesc": "高架候车厅A区中央岛（Z=65 m）",
+      "serviceDesc": "退改签、失物招领、重点旅客预约帮扶与中英文出行咨询",
+      "openHours": "24 小时值守（演示开放时段）",
+      "x": 35.0, "y": 18.3, "z": 65.0
+    },
+    {
+      "id": "FAC_ELEVATOR_EAST",
+      "name": "无障碍垂直电梯群(东侧)",
+      "category": "无障碍设施",
+      "level": 0,
+      "zoneId": "Z_PLAT_E",
+      "locationDesc": "站台东侧通道（X=100 m，1-12站台）",
+      "serviceDesc": "贯通 L0 站台层、L1 候车层、L2 到达层与 L3 地铁站厅，轮椅/婴儿车优先",
+      "openHours": "05:00 - 24:00（演示开放时段）",
+      "x": 100.0, "y": 1.25, "z": 0.0
+    },
+    {
+      "id": "FAC_ARRIVE_HALL",
+      "name": "出站到达大厅集散中心",
+      "category": "出站/集散",
+      "level": 2,
+      "zoneId": "Z_ARRIVE",
+      "locationDesc": "地下一层到达大厅（Z=170 m）",
+      "serviceDesc": "12 通道出站闸机，连接双地铁换乘与地面交通接驳",
+      "openHours": "05:30 - 24:00（演示开放时段）",
+      "x": 0.0, "y": -11.2, "z": 170.0
+    },
+    {
+      "id": "FAC_METRO_1_4",
+      "name": "地铁1/4号线换乘站厅",
+      "category": "轨道接驳",
+      "level": 3,
+      "zoneId": "Z_METRO",
+      "locationDesc": "地下二层地铁换乘大厅（Z=60 m）",
+      "serviceDesc": "高铁出站免安检直达地铁 1 号线（下沙/湘湖）与 4 号线（浦沿/池华街）",
+      "openHours": "05:50 - 23:30（演示开放时段）",
+      "x": 0.0, "y": -14.8, "z": 60.0
+    },
+    {
+      "id": "FAC_METRO_6_19",
+      "name": "地铁6/19号线东广场站厅",
+      "category": "轨道接驳",
+      "level": 3,
+      "zoneId": "Z_METRO",
+      "locationDesc": "东广场地下站厅（Z=365 m）",
+      "serviceDesc": "机场快线 19 号线（萧山机场/西站）与 6 号线换乘入口",
+      "openHours": "05:50 - 23:45（演示开放时段）",
+      "x": 0.0, "y": -14.8, "z": 365.0
+    },
+    {
+      "id": "FAC_BUS_HUB",
+      "name": "东站公交枢纽站",
+      "category": "地面公交",
+      "level": 2,
+      "zoneId": "Z_BUS",
+      "locationDesc": "到达层西侧接驳区（X=-160 m, Z=170 m）",
+      "serviceDesc": "市区常规公交、夜间线及城际专线发车区",
+      "openHours": "05:30 - 23:50（演示开放时段）",
+      "x": -160.0, "y": -11.2, "z": 170.0
+    },
+    {
+      "id": "FAC_TAXI_STAND",
+      "name": "出租车上客区",
+      "category": "出租车",
+      "level": 2,
+      "zoneId": "Z_TAXI",
+      "locationDesc": "到达层东侧接驳区（X=150 m, Z=170 m）",
+      "serviceDesc": "分车道排队上客，实时屏幕提示候车时长",
+      "openHours": "24 小时运行（演示开放时段）",
+      "x": 150.0, "y": -11.2, "z": 170.0
+    },
+    {
+      "id": "FAC_PARK_P1",
+      "name": "社会停车场 P1（网约车/私家车）",
+      "category": "停车/网约车",
+      "level": 2,
+      "zoneId": "Z_PARK",
+      "locationDesc": "到达层北侧停车库（Z=-170 m）",
+      "serviceDesc": "提供社会车辆接站与网约车指定上客区，支持车牌无感支付",
+      "openHours": "24 小时运行（演示开放时段）",
+      "x": 0.0, "y": -11.2, "z": -170.0
+    },
+    {
+      "id": "FAC_CARE_LOUNGE",
+      "name": "重点旅客 / 母婴候车室",
+      "category": "便民服务",
+      "level": 1,
+      "zoneId": "Z_WAIT_B",
+      "locationDesc": "高架候车厅B区西侧（X=-65 m, Z=-65 m）",
+      "serviceDesc": "配备哺乳室、无障碍卫生间、轮椅借用与优先检票通道",
+      "openHours": "06:00 - 23:00（演示开放时段）",
+      "x": -65.0, "y": 18.3, "z": -65.0
+    }
+  ],
+  "arrivalSplits": [
+    { "targetNodeId": "Z_METRO", "label": "地铁1/4号线", "ratioPercent": 38, "note": "免安检直达 · 约38%（演示示意）" },
+    { "targetNodeId": "Z_METRO_6_19", "label": "地铁6/19号线(东广场)", "ratioPercent": 24, "note": "东广场换乘 · 约24%（演示示意）" },
+    { "targetNodeId": "Z_BUS", "label": "公交枢纽", "ratioPercent": 14, "note": "西侧接驳区 · 约14%（演示示意）" },
+    { "targetNodeId": "Z_TAXI", "label": "出租车上客区", "ratioPercent": 14, "note": "东侧接驳区 · 约14%（演示示意）" },
+    { "targetNodeId": "Z_PARK", "label": "社会停车场P1", "ratioPercent": 10, "note": "北侧网约/私家车 · 约10%（演示示意）" }
+  ]
+}
